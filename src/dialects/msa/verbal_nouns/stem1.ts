@@ -225,6 +225,7 @@ export function GenerateAllPossibleVerbalNounsStem1(root: VerbRoot, stem1Context
             {
                 case ModernStandardArabicStem1ParametersType.DefectiveType1:
                     return [
+                        fa3aa2,
                         fa3l,
                         fi3aaya
                     ];

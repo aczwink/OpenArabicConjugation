@@ -110,6 +110,7 @@ export class Conjugator
                     switch(verb.type)
                     {
                         case VerbType.Assimilated:
+                        case VerbType.HamzaOnR1:
                         case VerbType.Sound:
                             const msaConjugator = new MSAConjugator;
                             const result = msaConjugator.DeclineStativeActiveParticiple(msaVerb);

@@ -285,6 +285,7 @@ export class MSAConjugator implements DialectConjugator<ModernStandardArabicStem
         switch(verb.type)
         {
             case VerbType.Assimilated:
+            case VerbType.HamzaOnR1:
             case VerbType.Sound:
                 return [
                     { letter: root.r1, tashkil: Tashkil.Fatha },

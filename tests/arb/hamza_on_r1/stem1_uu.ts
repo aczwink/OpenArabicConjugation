@@ -28,6 +28,7 @@ It("Stem 1 past:u, present:u", () => {
         rootRadicals: "ء-م-ن",
         dialect: DialectType.ModernStandardArabic,
         stem: ModernStandardArabicStem1ParametersType.PastU_PresentU,
+        stativeActiveParticiple: true
     };
 
     RunVerbalNounPatternTest(verbData.stem, [

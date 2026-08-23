@@ -26,6 +26,7 @@ It("Plural patterns", () => {
         { singular: "أُذُن", plural: "آذَان" },
         { singular: "مَئْذَنَة", plural: "مَآذِن" },
         { singular: "أَرْض", plural: "أَرَاضٍ" },
+        { singular: "أَسَد", plural: "أُسُود" },
         { singular: "مَشْعَر", plural: "مَشَاعِر" },
     ];
 

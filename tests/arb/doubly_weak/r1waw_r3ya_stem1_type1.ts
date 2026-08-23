@@ -1,6 +1,6 @@
 /**
  * OpenArabicConjugation
- * Copyright (C) 2024-2025 Amir Czwink (amir130@hotmail.de)
+ * Copyright (C) 2024-2026 Amir Czwink (amir130@hotmail.de)
  * 
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -28,6 +28,7 @@ It("doubly weak verb وَعَى test", () => {
     RunVerbalNounPatternTest(stem, [
         { expected: "وَعْي", rootRadicals: root },
         { expected: "وِقَايَة", rootRadicals: "و-ق-ي" }, //https://en.wiktionary.org/wiki/%D9%88%D9%82%D9%89#Arabic
+        { expected: "وَفَاء", rootRadicals: "و-ف-ي" }, //https://ejtaal.net/aa/#hw4=1285
     ]);
     _Legacy_RunParticipleTest(root, stem, "وَاعٍ", "مَوْعِيّ");
 

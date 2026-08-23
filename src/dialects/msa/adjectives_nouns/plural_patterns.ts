@@ -26,6 +26,14 @@ interface PluralPatterns
     plurals: WordPattern[];
 }
 
+const plural_2u3ul = {
+    elements: [
+        { consonant: Letter.Hamza, followingVowel: Vowel.ShortU },
+        { consonant: PatternSymbol.R2, followingVowel: Vowel.LongU },
+    ],
+    ending: { consonant: PatternSymbol.R3, finalVowel: FinalVowel.None }
+};
+
 const _2a3al: PluralPatterns = {
     singular: {
         elements: [
@@ -44,7 +52,8 @@ const _2a3al: PluralPatterns = {
                 { consonant: PatternSymbol.R2, followingVowel: Vowel.LongA },
             ],
             ending: { consonant: PatternSymbol.R3, finalVowel: FinalVowel.None }
-        }
+        },
+        plural_2u3ul
     ]
 };
 
@@ -67,13 +76,7 @@ const _2a3l: PluralPatterns = {
             ],
             ending: { consonant: PatternSymbol.R3, finalVowel: FinalVowel.Kasratan }
         },
-        {
-            elements: [
-                { consonant: Letter.Hamza, followingVowel: Vowel.ShortU },
-                { consonant: PatternSymbol.R2, followingVowel: Vowel.LongU },
-            ],
-            ending: { consonant: PatternSymbol.R3, finalVowel: FinalVowel.None }
-        }
+        plural_2u3ul
     ]
 };
 
