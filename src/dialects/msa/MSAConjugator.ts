@@ -18,7 +18,7 @@
 import { Letter, ConjugationParams, Gender, Numerus, Person, AdvancedStemNumber, Tense, Voice, Tashkil, AdjectiveOrNounDeclensionParams, VerbType, AdjectiveOrNounInput } from "../../Definitions";
 import { DialectConjugator, TargetAdjectiveNounDerivation } from "../../DialectConjugator";
 import { VerbRoot } from "../../VerbRoot";
-import { ConjugationVocalized, DisplayVocalized } from "../../Vocalization";
+import { ConjugationVocalized } from "../../Vocalization";
 import { AugmentedRoot, AugmentedRootSymbolInput, SymbolName } from "./AugmentedRoot";
 import { _Legacy_DeriveSuffix } from "./conjugation/_legacy_suffix";
 import { DerivePrefix } from "./conjugation/prefix";
@@ -208,7 +208,7 @@ export class MSAConjugator implements DialectConjugator<ModernStandardArabicStem
         ];
     }
 
-    public DeriveNounPluralPatterns(singular: DisplayVocalized[])
+    public DeriveNounPluralPatterns(singular: ConjugatedWord)
     {
         return DeriveNounPluralPatternsImpl(singular);
     }

@@ -75,7 +75,7 @@ export class Conjugator
         return ConjugatedWordToDisplayVocalized(transformed.word);
     }
 
-    public DeriveFromNoun(singular: DisplayVocalized[], target: TargetNounBasedDerivationPatterns)
+    public DeriveFromNoun(singular: ConjugatedWord, target: TargetNounBasedDerivationPatterns)
     {
         const dialectConjugator = new MSAConjugator;
         switch(target)

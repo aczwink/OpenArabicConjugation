@@ -118,7 +118,7 @@ export function RunPluralTest(singular: string, plural: string)
 {
     const c = new Conjugator();
 
-    const s = ParseVocalizedText(singular);
+    const s = ReconstructFullyVocalizedWord(singular);
     const patterns = c.DeriveFromNoun(s, TargetNounBasedDerivationPatterns.PluralPatterns);
 
     const p = ParseVocalizedText(plural);

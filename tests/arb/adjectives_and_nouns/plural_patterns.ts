@@ -20,13 +20,37 @@ import { RunPluralTest } from "./shared";
 
 It("Plural patterns", () => {
     const patterns = [
+        //hamza
         { singular: "أَب", plural: "آبَاء" },
+        { singular: "اِبْن", plural: "أَبْنَاء" },
         { singular: "أَثَر", plural: "آثَار" },
         { singular: "أَجْر", plural: "أُجُور" },
         { singular: "أُذُن", plural: "آذَان" },
-        { singular: "مَئْذَنَة", plural: "مَآذِن" },
         { singular: "أَرْض", plural: "أَرَاضٍ" },
         { singular: "أَسَد", plural: "أُسُود" },
+        { singular: "أُسْرَة", plural: "أُسَر" },
+        { singular: "أَلْف", plural: "آلَاف" },
+        { singular: "أَمْر", plural: "أَوَامِر" },
+        { singular: "أُمّ", plural: "أُمَّهَات" },
+        { singular: "إِمَام", plural: "أَئِمَّة" },
+        { singular: "إِنَاء", plural: "أَوَانٍ" },
+        //ba
+        { singular: "بَاب", plural: "أَبْوَاب" },
+        { singular: "بَحْر", plural: "بُحُور" },
+        { singular: "بَادِيَة", plural: "بَوَادٍ" },
+        { singular: "بَرِيء", plural: "أَبْرِيَاء" },
+        { singular: "بُرْج", plural: "أَبْرَاج" },
+        { singular: "بَسْمَة", plural: "بَسَمَات" },
+        { singular: "بَطَل", plural: "أَبْطَال" },
+        { singular: "بَعِيد", plural: "بِعَاد" },
+        { singular: "بَلَد", plural: "بِلَاد" },
+        { singular: "بَلَد", plural: "بُلْدَان" },
+        { singular: "بِنَاء", plural: "أَبْنِيَة" },
+        { singular: "بَيْت", plural: "بُيُوت" },
+        //ta...
+        //mim
+        { singular: "مَئْذَنَة", plural: "مَآذِن" },
+        { singular: "مَبْنًى", plural: "مَبَانٍ" },
         { singular: "مَشْعَر", plural: "مَشَاعِر" },
     ];
 

@@ -16,9 +16,8 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  * */
 
-import { TashkilToVowel, ConjugatedWord, ConjugationElement, FinalVowel, Vowel } from "./Conjugation";
+import { ConjugatedWord, ConjugationElement, FinalVowel, Vowel } from "./Conjugation";
 import { Letter } from "./Definitions";
-import { DisplayVocalized } from "./Vocalization";
 
 export enum PatternSymbol
 {
@@ -42,14 +41,14 @@ export interface WordPattern
     };
 }
 
-interface MatchResult
+export interface PatternMatchResult
 {
     r1?: Letter;
     r2?: Letter;
     r3?: Letter;
 }
 
-export function ApplyPattern(pattern: WordPattern, matched: MatchResult): ConjugatedWord
+export function ApplyPattern(pattern: WordPattern, matched: PatternMatchResult): ConjugatedWord
 {
     function MapConsonant(consonant: Letter | PatternSymbol)
     {
@@ -99,14 +98,13 @@ function MapToRootLetter(letter: Letter)
     return letter;
 }
 
-export function MatchPatternAgainstWord(pattern: WordPattern, word: DisplayVocalized[]): MatchResult | null
+export function MatchPatternAgainstWord(pattern: WordPattern, word: ConjugatedWord): PatternMatchResult | null
 {
-    if(pattern.ending !== undefined)
-    {
-        if((pattern.elements.length+1) !== word.length)
-            return null;
-    }
-    else if(pattern.elements.length !== word.length)
+    if((pattern.ending === undefined) && (word.ending !== undefined))
+        return null;
+    if((pattern.ending !== undefined) && (word.ending === undefined))
+        return null;
+    if(pattern.elements.length !== word.elements.length)
         return null;
 
     let r1: Letter | undefined, r2: Letter | undefined, r3: Letter | undefined;
@@ -141,51 +139,42 @@ export function MatchPatternAgainstWord(pattern: WordPattern, word: DisplayVocal
     for(let i = 0; i < pattern.elements.length; i++)
     {
         const a = pattern.elements[i];
-        const b = word[i];
+        const b = word.elements[i];
 
         switch(a.consonant)
         {
             case PatternSymbol.R1:
             case PatternSymbol.R2:
             case PatternSymbol.R3:
-                if(!MatchSymbol(a.consonant, b.letter))
+                if(!MatchSymbol(a.consonant, b.consonant))
                     return null;
                 break;
             default:
-                if(a.consonant !== b.letter)
+                if(a.consonant !== b.consonant)
                     return null;
         }
 
-        if(a.followingVowel !== TashkilToVowel(b.tashkil!))
+        if(a.followingVowel !== b.followingVowel)
             return null;
     }
 
     if(pattern.ending !== undefined)
     {
-        const b = word.Last();
+        const b = word.ending!;
         switch(pattern.ending.consonant)
         {
-            case PatternSymbol.R1:
             case PatternSymbol.R2:
             case PatternSymbol.R3:
-                if(!MatchSymbol(pattern.ending.consonant, b.letter))
+                if(!MatchSymbol(pattern.ending.consonant, b.consonant))
                     return null;
                 break;
             default:
-                if(pattern.ending.consonant !== b.letter)
+                if(pattern.ending.consonant !== b.consonant)
                     return null;
         }
 
-        switch(pattern.ending.finalVowel)
-        {
-            case FinalVowel.None:
-                if(b.tashkil !== undefined)
-                    return null;
-                break;
-                default:
-                    if(pattern.ending.finalVowel !== TashkilToVowel(b.tashkil!))
-                        return null;
-        }
+        if(pattern.ending.finalVowel !== b.finalVowel)
+            return null;
     }
 
     return {
