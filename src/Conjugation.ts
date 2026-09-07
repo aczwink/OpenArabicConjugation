@@ -115,7 +115,7 @@ export interface ConjugatedWord
     elements: ConjugationElement[];
     ending?: {
         consonant: Letter;
-        finalVowel: FinalVowel | Vowel;
+        finalVowel: FinalVowel | Vowel; //TODO: remove Vowel! Only FinalVowel is required. When a normal Vowel is needed, then put it in "elements" instead
     };
     initial?: SpecialInitial;
 }

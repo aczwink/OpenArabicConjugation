@@ -37,7 +37,7 @@ export interface WordPattern
     elements: PatternElement[];
     ending?: {
         consonant: Letter | PatternSymbol;
-        finalVowel: FinalVowel | Vowel;
+        finalVowel: FinalVowel;
     };
 }
 
@@ -91,6 +91,7 @@ function MapToRootLetter(letter: Letter)
 {
     switch(letter)
     {
+        case Letter.AlefHamza:
         case Letter.YaHamza:
             return Letter.Hamza;
     }
@@ -128,7 +129,7 @@ export function MatchPatternAgainstWord(pattern: WordPattern, word: ConjugatedWo
             case PatternSymbol.R3:
                 if((r3 === undefined) || (r3 === value))
                 {
-                    r3 = value;
+                    r3 = rootLetter;
                     return true;
                 }
         }
@@ -181,5 +182,36 @@ export function MatchPatternAgainstWord(pattern: WordPattern, word: ConjugatedWo
         r1,
         r2,
         r3
+    };
+}
+
+export function PartiallyApplyPattern(pattern: WordPattern, substitutions: PatternMatchResult): WordPattern
+{
+    function ReplacedLetter(l: Letter | PatternSymbol)
+    {
+        switch(l)
+        {
+            case PatternSymbol.R1:
+                if(substitutions.r1 !== undefined)
+                    return substitutions.r1;
+                break;
+            case PatternSymbol.R2:
+                if(substitutions.r2 !== undefined)
+                    return substitutions.r2;
+                break;
+            case PatternSymbol.R3:
+                if(substitutions.r3 !== undefined)
+                    return substitutions.r3;
+                break;
+        }
+        return l;
+    }
+
+    return {
+        elements: pattern.elements.map(x => ({
+            consonant: ReplacedLetter(x.consonant),
+            followingVowel: x.followingVowel
+        })),
+        ending: (pattern.ending === undefined) ? undefined : { consonant: ReplacedLetter(pattern.ending.consonant), finalVowel: pattern.ending.finalVowel }
     };
 }

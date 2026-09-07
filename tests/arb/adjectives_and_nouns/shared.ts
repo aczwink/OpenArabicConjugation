@@ -18,7 +18,7 @@
 import { Conjugator, TargetNounBasedDerivationPatterns } from "../../../dist/Conjugator";
 import { AdjectiveOrNounState, Case, Gender, Numerus } from "../../../dist/Definitions";
 import { DialectType } from "../../../dist/Dialects";
-import { EqualsVocalized, ParseVocalizedText, ReconstructFullyVocalizedWord } from "../../../dist/Vocalization";
+import { EqualsVocalized, ParseVocalizedText, ReconstructFullyVocalizedWord, VocalizedWordTostring } from "../../../dist/Vocalization";
 import { ShouldEqual } from "../../shared";
 import { NumerusToString } from "../../../dist/Util";
 import { TargetAdjectiveNounDerivation } from "../../../dist/DialectConjugator";
@@ -127,5 +127,7 @@ export function RunPluralTest(singular: string, plural: string)
         if(EqualsVocalized(p, pattern))
             return;
     }
-    Fail("Plural pattern was not found. Singular: " + singular + " Plural: " + plural);
+
+    const got = patterns.map(VocalizedWordTostring).join(", ");
+    Fail("Plural pattern was not found. Singular: " + singular + " Plural: " + plural + ". Got instead: " + got);
 }

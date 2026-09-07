@@ -17,7 +17,7 @@
  * */
 import { ConjugatedWord, FinalVowel, Vowel } from "../../../Conjugation";
 import { Letter } from "../../../Definitions";
-import { ApplyPattern, MatchPatternAgainstWord, PatternMatchResult, PatternSymbol, WordPattern } from "../../../Pattern";
+import { ApplyPattern, MatchPatternAgainstWord, PartiallyApplyPattern, PatternMatchResult, PatternSymbol, WordPattern } from "../../../Pattern";
 import { RootType, VerbRoot } from "../../../VerbRoot";
 
 interface PluralPatterns
@@ -29,6 +29,16 @@ interface PluralPatterns
     plurals: WordPattern[];
 }
 
+const plural_afi3la = {
+    elements: [
+        { consonant: Letter.Hamza, followingVowel: Vowel.ShortA },
+        { consonant: PatternSymbol.R1, followingVowel: Vowel.ShortI },
+        { consonant: PatternSymbol.R2, followingVowel: Vowel.Sukun },
+        { consonant: PatternSymbol.R3, followingVowel: Vowel.ShortA },
+    ],
+    ending: { consonant: Letter.TaMarbuta, finalVowel: FinalVowel.None }
+};
+
 const plural_af3aal = {
     elements: [
         { consonant: Letter.Hamza, followingVowel: Vowel.ShortA },
@@ -38,7 +48,25 @@ const plural_af3aal = {
     ending: { consonant: PatternSymbol.R3, finalVowel: FinalVowel.None }
 };
 
-const plural_fawaadin = {
+const plural_fa3aa2il = {
+    elements: [
+        { consonant: PatternSymbol.R1, followingVowel: Vowel.ShortA },
+        { consonant: PatternSymbol.R2, followingVowel: Vowel.LongA },
+        { consonant: Letter.Hamza, followingVowel: Vowel.ShortI },
+    ],
+    ending: { consonant: PatternSymbol.R3, finalVowel: FinalVowel.None }
+};
+
+const plural_fawaa3il = {
+    elements: [
+        { consonant: PatternSymbol.R1, followingVowel: Vowel.ShortA },
+        { consonant: Letter.Waw, followingVowel: Vowel.LongA },
+        { consonant: PatternSymbol.R2, followingVowel: Vowel.ShortI },
+    ],
+    ending: { consonant: PatternSymbol.R3, finalVowel: FinalVowel.None }
+};
+
+const plural_fawaa3in = {
     elements: [
         { consonant: PatternSymbol.R1, followingVowel: Vowel.ShortA },
         { consonant: Letter.Waw, followingVowel: Vowel.LongA },
@@ -52,6 +80,32 @@ const plural_fi3aal = {
         { consonant: PatternSymbol.R2, followingVowel: Vowel.LongA },
     ],
     ending: { consonant: PatternSymbol.R3, finalVowel: FinalVowel.None }
+};
+
+const plural_fiilaan = {
+    elements: [
+        { consonant: PatternSymbol.R1, followingVowel: Vowel.LongI },
+        { consonant: PatternSymbol.R3, followingVowel: Vowel.LongA },
+    ],
+    ending: { consonant: Letter.Nun, finalVowel: FinalVowel.None }
+};
+
+const plural_fu3alaa2 = {
+    elements: [
+        { consonant: PatternSymbol.R1, followingVowel: Vowel.ShortU },
+        { consonant: PatternSymbol.R2, followingVowel: Vowel.ShortA },
+        { consonant: PatternSymbol.R3, followingVowel: Vowel.LongA },
+    ],
+    ending: { consonant: Letter.Hamza, finalVowel: FinalVowel.None }
+};
+
+const plural_fu3laan = {
+    elements: [
+        { consonant: PatternSymbol.R1, followingVowel: Vowel.ShortU },
+        { consonant: PatternSymbol.R2, followingVowel: Vowel.Sukun },
+        { consonant: PatternSymbol.R3, followingVowel: Vowel.LongA },
+    ],
+    ending: { consonant: Letter.Nun, finalVowel: FinalVowel.None }
 };
 
 const plural_fu3uul = {
@@ -145,15 +199,7 @@ const _2i3a3: PluralPatterns = {
         ending: { consonant: PatternSymbol.R3, finalVowel: FinalVowel.None }
     },
     plurals: [
-        {
-            elements: [
-                { consonant: Letter.Hamza, followingVowel: Vowel.ShortA },
-                { consonant: Letter.Hamza, followingVowel: Vowel.ShortI },
-                { consonant: PatternSymbol.R2, followingVowel: Vowel.Sukun },
-                { consonant: PatternSymbol.R3, followingVowel: Vowel.ShortA },
-            ],
-            ending: { consonant: Letter.TaMarbuta, finalVowel: FinalVowel.None }
-        },
+        PartiallyApplyPattern(plural_afi3la, { r1: Letter.Hamza })
     ]
 };
 
@@ -167,7 +213,7 @@ const _2i3aa2: PluralPatterns = {
         ending: { consonant: Letter.Hamza, finalVowel: FinalVowel.None }
     },
     plurals: [
-        plural_fawaadin
+        plural_fawaa3in
     ]
 };
 
@@ -272,14 +318,43 @@ const ma23ala: PluralPatterns = {
         ending: { consonant: Letter.TaMarbuta, finalVowel: FinalVowel.None }
     },
     plurals: [
+        PartiallyApplyPattern(plural_mafaa3il, { r1: Letter.Hamza }),
+    ]
+};
+
+const faa2il: PluralPatterns = {
+    singular: {
+        elements: [
+            { consonant: PatternSymbol.R1, followingVowel: Vowel.LongA },
+            { consonant: Letter.YaHamza, followingVowel: Vowel.ShortI },
+        ],
+        ending: { consonant: PatternSymbol.R3, finalVowel: FinalVowel.None }
+    },
+    plurals: [
+        PartiallyApplyPattern(plural_fawaa3il, { r2: Letter.Hamza }),
+        plural_fiilaan,
         {
             elements: [
-                { consonant: Letter.Mim, followingVowel: Vowel.ShortA },
-                { consonant: Letter.Hamza, followingVowel: Vowel.LongA },
-                { consonant: PatternSymbol.R2, followingVowel: Vowel.ShortI },
+                { consonant: PatternSymbol.R1, followingVowel: Vowel.ShortA },
+                { consonant: Letter.Waw, followingVowel: Vowel.ShortA },
+                { consonant: PatternSymbol.R3, followingVowel: Vowel.ShortA },
             ],
-            ending: { consonant: PatternSymbol.R3, finalVowel: FinalVowel.None }
-        }//plural_mafaa3il
+            ending: { consonant: Letter.TaMarbuta, finalVowel: FinalVowel.None }
+        },
+    ]
+};
+
+const faa2ila: PluralPatterns = {
+    singular: {
+        elements: [
+            { consonant: PatternSymbol.R1, followingVowel: Vowel.LongA },
+            { consonant: Letter.YaHamza, followingVowel: Vowel.ShortI },
+            { consonant: PatternSymbol.R3, followingVowel: Vowel.ShortA },
+        ],
+        ending: { consonant: Letter.TaMarbuta, finalVowel: FinalVowel.None }
+    },
+    plurals: [
+        PartiallyApplyPattern(plural_fawaa3il, { r2: Letter.Hamza }),
     ]
 };
 
@@ -298,9 +373,56 @@ const faal: PluralPatterns = {
                 { consonant: Letter.Waw, followingVowel: Vowel.LongA },
             ],
             ending: { consonant: PatternSymbol.R3, finalVowel: FinalVowel.None }
+        },
+        {
+            elements: [
+                { consonant: PatternSymbol.R1, followingVowel: Vowel.ShortI },
+                { consonant: Letter.Ya, followingVowel: Vowel.LongA },
+            ],
+            ending: { consonant: PatternSymbol.R3, finalVowel: FinalVowel.None }
         }
     ]
 };
+
+const fawl: PluralPatterns = {
+    r2: Letter.Ya,
+    singular: {
+        elements: [
+            { consonant: PatternSymbol.R1, followingVowel: Vowel.DiphtongAw },
+        ],
+        ending: { consonant: PatternSymbol.R3, finalVowel: FinalVowel.None }
+    },
+    plurals: [
+        plural_fi3aal,
+        plural_fiilaan
+    ]
+};
+
+const fawla: PluralPatterns = {
+    singular: {
+        elements: [
+            { consonant: PatternSymbol.R1, followingVowel: Vowel.DiphtongAw },
+            { consonant: PatternSymbol.R3, followingVowel: Vowel.ShortA },
+        ],
+        ending: { consonant: Letter.TaMarbuta, finalVowel: FinalVowel.None }
+    },
+    plurals: [
+        {
+            elements: [
+                { consonant: PatternSymbol.R1, followingVowel: Vowel.ShortU },
+                { consonant: Letter.Waw, followingVowel: Vowel.ShortA },
+            ],
+            ending: { consonant: PatternSymbol.R3, finalVowel: FinalVowel.None }
+        },
+        {
+            elements: [
+                { consonant: PatternSymbol.R1, followingVowel: Vowel.DiphtongAw },
+            ],
+            ending: { consonant: PatternSymbol.R3, finalVowel: FinalVowel.None }
+        },
+    ]
+};
+
 const fayl: PluralPatterns = {
     r2: Letter.Ya,
     singular: {
@@ -311,6 +433,193 @@ const fayl: PluralPatterns = {
     },
     plurals: [
         plural_fu3uul
+    ]
+};
+
+const faylaan: PluralPatterns = {
+    singular: {
+        elements: [
+            { consonant: PatternSymbol.R1, followingVowel: Vowel.DiphtongAj },
+            { consonant: PatternSymbol.R3, followingVowel: Vowel.LongA },
+        ],
+        ending: { consonant: Letter.Nun, finalVowel: FinalVowel.None }
+    },
+    plurals: [
+        {
+            elements: [
+                { consonant: PatternSymbol.R1, followingVowel: Vowel.ShortA },
+                { consonant: Letter.Ya, followingVowel: Vowel.LongA },
+                { consonant: PatternSymbol.R3, followingVowel: Vowel.ShortA },
+            ],
+            ending: { consonant: Letter.AlefMaksura, finalVowel: FinalVowel.None }
+        },
+    ]
+};
+
+const fayyaal: PluralPatterns = {
+    singular: {
+        elements: [
+            { consonant: PatternSymbol.R1, followingVowel: Vowel.DiphtongAj },
+            { consonant: Letter.Ya, followingVowel: Vowel.LongA },
+        ],
+        ending: { consonant: PatternSymbol.R3, finalVowel: FinalVowel.None }
+    },
+    plurals: [
+        {
+            elements: [
+                { consonant: PatternSymbol.R1, followingVowel: Vowel.DiphtongAj },
+                { consonant: Letter.Ya, followingVowel: Vowel.LongA },
+                { consonant: PatternSymbol.R3, followingVowel: Vowel.ShortA },
+            ],
+            ending: { consonant: Letter.TaMarbuta, finalVowel: FinalVowel.None }
+        },
+    ]
+};
+
+const fiil: PluralPatterns = {
+    r2: Letter.Ya,
+    singular: {
+        elements: [
+            { consonant: PatternSymbol.R1, followingVowel: Vowel.LongI },
+        ],
+        ending: { consonant: PatternSymbol.R3, finalVowel: FinalVowel.None }
+    },
+    plurals: [
+        plural_af3aal,
+        {
+            elements: [
+                { consonant: PatternSymbol.R1, followingVowel: Vowel.ShortI },
+                { consonant: Letter.Ya, followingVowel: Vowel.LongA },
+            ],
+            ending: { consonant: PatternSymbol.R3, finalVowel: FinalVowel.None }
+        },
+    ]
+};
+
+const fuul: PluralPatterns = {
+    singular: {
+        elements: [
+            { consonant: PatternSymbol.R1, followingVowel: Vowel.LongU },
+        ],
+        ending: { consonant: PatternSymbol.R3, finalVowel: FinalVowel.None }
+    },
+    plurals: [
+        PartiallyApplyPattern(plural_af3aal, { r2: Letter.Waw })
+    ]
+};
+
+const fa33: PluralPatterns = {
+    root: RootType.SecondConsonantDoubled,
+    singular: {
+        elements: [
+            { consonant: PatternSymbol.R1, followingVowel: Vowel.ShortA },
+            { consonant: PatternSymbol.R2, followingVowel: Vowel.Sukun },
+        ],
+        ending: { consonant: PatternSymbol.R3, finalVowel: FinalVowel.None
+        }
+    },
+    plurals: [
+        plural_af3aal,
+        plural_fu3uul,
+    ]
+};
+
+const fa33a: PluralPatterns = {
+    root: RootType.SecondConsonantDoubled,
+    singular: {
+        elements: [
+            { consonant: PatternSymbol.R1, followingVowel: Vowel.ShortA },
+            { consonant: PatternSymbol.R2, followingVowel: Vowel.Sukun },
+            { consonant: PatternSymbol.R3, followingVowel: Vowel.ShortA },
+        ],
+        ending: { consonant: Letter.TaMarbuta, finalVowel: FinalVowel.None
+        }
+    },
+    plurals: [
+        plural_fi3aal,
+    ]
+};
+
+const fa3ii3: PluralPatterns = {
+    root: RootType.SecondConsonantDoubled,
+    singular: {
+        elements: [
+            { consonant: PatternSymbol.R1, followingVowel: Vowel.ShortA },
+            { consonant: PatternSymbol.R2, followingVowel: Vowel.LongI },
+        ],
+        ending: { consonant: PatternSymbol.R3, finalVowel: FinalVowel.None
+        }
+    },
+    plurals: [
+        plural_af3aal,
+        plural_afi3la
+    ]
+};
+
+const faa33: PluralPatterns = {
+    root: RootType.SecondConsonantDoubled,
+    singular: {
+        elements: [
+            { consonant: PatternSymbol.R1, followingVowel: Vowel.LongA },
+            { consonant: PatternSymbol.R2, followingVowel: Vowel.Sukun },
+        ],
+        ending: { consonant: PatternSymbol.R3, finalVowel: FinalVowel.None
+        }
+    },
+    plurals: [
+        {
+            elements: [
+                { consonant: PatternSymbol.R1, followingVowel: Vowel.ShortU },
+                { consonant: PatternSymbol.R2, followingVowel: Vowel.Sukun },
+                { consonant: PatternSymbol.R2, followingVowel: Vowel.LongA },
+            ],
+            ending: { consonant: PatternSymbol.R3, finalVowel: FinalVowel.None }
+        },
+    ]
+};
+
+const faa33a: PluralPatterns = {
+    root: RootType.SecondConsonantDoubled,
+    singular: {
+        elements: [
+            { consonant: PatternSymbol.R1, followingVowel: Vowel.LongA },
+            { consonant: PatternSymbol.R2, followingVowel: Vowel.Sukun },
+            { consonant: PatternSymbol.R3, followingVowel: Vowel.ShortA },
+        ],
+        ending: { consonant: Letter.TaMarbuta, finalVowel: FinalVowel.None
+        }
+    },
+    plurals: [
+        {
+            elements: [
+                { consonant: PatternSymbol.R1, followingVowel: Vowel.ShortA },
+                { consonant: Letter.Waw, followingVowel: Vowel.LongA },
+                { consonant: PatternSymbol.R2, followingVowel: Vowel.Sukun },
+            ],
+            ending: { consonant: PatternSymbol.R3, finalVowel: FinalVowel.None }
+        },
+    ]
+};
+
+const taf3ila: PluralPatterns = {
+    singular: {
+        elements: [
+            { consonant: Letter.Ta, followingVowel: Vowel.ShortA },
+            { consonant: PatternSymbol.R1, followingVowel: Vowel.Sukun },
+            { consonant: PatternSymbol.R2, followingVowel: Vowel.ShortI },
+            { consonant: PatternSymbol.R3, followingVowel: Vowel.ShortA },
+        ],
+        ending: { consonant: Letter.TaMarbuta, finalVowel: FinalVowel.None }
+    },
+    plurals: [
+        {
+            elements: [
+                { consonant: Letter.Ta, followingVowel: Vowel.ShortA },
+                { consonant: PatternSymbol.R1, followingVowel: Vowel.LongA },
+                { consonant: PatternSymbol.R2, followingVowel: Vowel.ShortI },
+            ],
+            ending: { consonant: PatternSymbol.R3, finalVowel: FinalVowel.None }
+        }
     ]
 };
 
@@ -325,14 +634,15 @@ const fa3al: PluralPatterns = {
     plurals: [
         plural_af3aal,
         plural_fi3aal,
+        plural_fu3laan,
         {
             elements: [
-                { consonant: PatternSymbol.R1, followingVowel: Vowel.ShortU },
-                { consonant: PatternSymbol.R2, followingVowel: Vowel.Sukun },
-                { consonant: PatternSymbol.R3, followingVowel: Vowel.LongA },
+                { consonant: PatternSymbol.R1, followingVowel: Vowel.ShortI },
+                { consonant: PatternSymbol.R2, followingVowel: Vowel.LongA },
+                { consonant: PatternSymbol.R3, followingVowel: Vowel.ShortA },
             ],
-            ending: { consonant: Letter.Nun, finalVowel: FinalVowel.None }
-        }
+            ending: { consonant: Letter.TaMarbuta, finalVowel: FinalVowel.None }
+        },
     ]
 };
 
@@ -345,7 +655,9 @@ const fa3l: PluralPatterns = {
         ending: { consonant: PatternSymbol.R3, finalVowel: FinalVowel.None }
     },
     plurals: [
-        plural_fu3uul
+        plural_af3aal,
+        plural_fi3aal,
+        plural_fu3uul,
     ]
 };
 
@@ -388,7 +700,125 @@ const fa3iil: PluralPatterns = {
             ],
             ending: { consonant: PatternSymbol.R3, finalVowel: FinalVowel.None }
         },
+        plural_fi3aal,
+        plural_fu3alaa2,
+        {
+            elements: [
+                { consonant: Letter.Hamza, followingVowel: Vowel.ShortA },
+                { consonant: PatternSymbol.R1, followingVowel: Vowel.LongA },
+                { consonant: PatternSymbol.R2, followingVowel: Vowel.LongI },
+            ],
+            ending: { consonant: PatternSymbol.R3, finalVowel: FinalVowel.None }
+        },
+        plural_fa3aa2il
+    ]
+};
+
+const fa3iila: PluralPatterns = {
+    singular: {
+        elements: [
+            { consonant: PatternSymbol.R1, followingVowel: Vowel.ShortA },
+            { consonant: PatternSymbol.R2, followingVowel: Vowel.LongI },
+            { consonant: PatternSymbol.R3, followingVowel: Vowel.ShortA },
+        ],
+        ending: { consonant: Letter.TaMarbuta, finalVowel: FinalVowel.None }
+    },
+    plurals: [
+        plural_fa3aa2il,
+        plural_fu3alaa2
+    ]
+};
+
+const fa3ul: PluralPatterns = {
+    singular: {
+        elements: [
+            { consonant: PatternSymbol.R1, followingVowel: Vowel.ShortA },
+            { consonant: PatternSymbol.R2, followingVowel: Vowel.ShortU },
+        ],
+        ending: { consonant: PatternSymbol.R3, finalVowel: FinalVowel.None }
+    },
+    plurals: [
         plural_fi3aal
+    ]
+};
+
+const faa3il: PluralPatterns = {
+    singular: {
+        elements: [
+            { consonant: PatternSymbol.R1, followingVowel: Vowel.LongA },
+            { consonant: PatternSymbol.R2, followingVowel: Vowel.ShortI },
+        ],
+        ending: { consonant: PatternSymbol.R3, finalVowel: FinalVowel.None }
+    },
+    plurals: [
+        plural_af3aal,
+        plural_fawaa3il,
+        plural_fu3laan,
+        {
+            elements: [
+                { consonant: PatternSymbol.R1, followingVowel: Vowel.ShortU },
+                { consonant: PatternSymbol.R2, followingVowel: Vowel.Sukun },
+                { consonant: PatternSymbol.R2, followingVowel: Vowel.LongA },
+            ],
+            ending: { consonant: PatternSymbol.R3, finalVowel: FinalVowel.None }
+        }
+    ]
+};
+
+const fi3aal: PluralPatterns = {
+    singular: {
+        elements: [
+            { consonant: PatternSymbol.R1, followingVowel: Vowel.ShortI },
+            { consonant: PatternSymbol.R2, followingVowel: Vowel.LongA },
+        ],
+        ending: { consonant: PatternSymbol.R3, finalVowel: FinalVowel.None }
+    },
+    plurals: [
+        plural_fu3laan,
+        {
+            elements: [
+                { consonant: Letter.Hamza, followingVowel: Vowel.ShortA },
+                { consonant: PatternSymbol.R1, followingVowel: Vowel.Sukun },
+                { consonant: PatternSymbol.R2, followingVowel: Vowel.ShortI },
+                { consonant: PatternSymbol.R3, followingVowel: Vowel.ShortA },
+            ],
+            ending: { consonant: Letter.TaMarbuta, finalVowel: FinalVowel.None }
+        },
+        {
+            elements: [
+                { consonant: PatternSymbol.R1, followingVowel: Vowel.ShortA },
+                { consonant: PatternSymbol.R2, followingVowel: Vowel.LongI },
+            ],
+            ending: { consonant: PatternSymbol.R3, finalVowel: FinalVowel.None }
+        }
+    ]
+};
+
+const fi3aala: PluralPatterns = {
+    singular: {
+        elements: [
+            { consonant: PatternSymbol.R1, followingVowel: Vowel.ShortI },
+            { consonant: PatternSymbol.R2, followingVowel: Vowel.LongA },
+            { consonant: PatternSymbol.R3, followingVowel: Vowel.ShortA },
+        ],
+        ending: { consonant: Letter.TaMarbuta, finalVowel: FinalVowel.None }
+    },
+    plurals: [
+        plural_fa3aa2il
+    ]
+};
+
+const fi3l: PluralPatterns = {
+    singular: {
+        elements: [
+            { consonant: PatternSymbol.R1, followingVowel: Vowel.ShortI },
+            { consonant: PatternSymbol.R2, followingVowel: Vowel.Sukun },
+        ],
+        ending: { consonant: PatternSymbol.R3, finalVowel: FinalVowel.None }
+    },
+    plurals: [
+        plural_af3aal,
+        plural_fu3uul
     ]
 };
 
@@ -401,7 +831,28 @@ const fu3l: PluralPatterns = {
         ending: { consonant: PatternSymbol.R3, finalVowel: FinalVowel.None }
     },
     plurals: [
-        plural_af3aal
+        plural_af3aal,
+        plural_fu3uul
+    ]
+};
+
+const fu3la: PluralPatterns = {
+    singular: {
+        elements: [
+            { consonant: PatternSymbol.R1, followingVowel: Vowel.ShortU },
+            { consonant: PatternSymbol.R2, followingVowel: Vowel.Sukun },
+            { consonant: PatternSymbol.R3, followingVowel: Vowel.ShortA },
+        ],
+        ending: { consonant: Letter.TaMarbuta, finalVowel: FinalVowel.None }
+    },
+    plurals: [
+        {
+            elements: [
+                { consonant: PatternSymbol.R1, followingVowel: Vowel.ShortU },
+                { consonant: PatternSymbol.R2, followingVowel: Vowel.ShortA },
+            ],
+            ending: { consonant: PatternSymbol.R3, finalVowel: FinalVowel.None }
+        },
     ]
 };
 
@@ -425,6 +876,67 @@ const if3: PluralPatterns = {
     ]
 };
 
+const fawaa2: PluralPatterns = {
+    singular: {
+        elements: [
+            { consonant: PatternSymbol.R1, followingVowel: Vowel.ShortA },
+            { consonant: Letter.Waw, followingVowel: Vowel.LongA },
+        ],
+        ending: { consonant: Letter.Hamza, finalVowel: FinalVowel.None }
+    },
+    plurals: [
+        {
+            elements: [
+                { consonant: Letter.Hamza, followingVowel: Vowel.ShortA },
+                { consonant: PatternSymbol.R1, followingVowel: Vowel.Sukun },
+                { consonant: Letter.Waw, followingVowel: Vowel.ShortI },
+                { consonant: Letter.Ya, followingVowel: Vowel.ShortA },
+            ],
+            ending: { consonant: Letter.TaMarbuta, finalVowel: FinalVowel.None }
+        },
+    ]
+};
+
+const fa3iyya: PluralPatterns = {
+    singular: {
+        elements: [
+            { consonant: PatternSymbol.R1, followingVowel: Vowel.ShortA },
+            { consonant: PatternSymbol.R2, followingVowel: Vowel.ShortI },
+            { consonant: Letter.Ya, followingVowel: Vowel.Sukun },
+            { consonant: Letter.Ya, followingVowel: Vowel.ShortA },
+        ],
+        ending: { consonant: Letter.TaMarbuta, finalVowel: FinalVowel.None }
+    },
+    plurals: [
+        {
+            elements: [
+                { consonant: PatternSymbol.R1, followingVowel: Vowel.ShortA },
+                { consonant: PatternSymbol.R2, followingVowel: Vowel.LongA },
+                { consonant: Letter.Ya, followingVowel: Vowel.LongA },
+            ]
+        },
+    ]
+};
+
+const fa3yy: PluralPatterns = {
+    singular: {
+        elements: [
+            { consonant: PatternSymbol.R1, followingVowel: Vowel.ShortA },
+            { consonant: PatternSymbol.R2, followingVowel: Vowel.Sukun },
+        ],
+        ending: { consonant: Letter.Ya, finalVowel: FinalVowel.None }
+    },
+    plurals: [
+        {
+            elements: [
+                { consonant: Letter.Hamza, followingVowel: Vowel.LongA },
+                { consonant: PatternSymbol.R1, followingVowel: Vowel.LongA },
+            ],
+            ending: { consonant: Letter.Hamza, finalVowel: FinalVowel.None }
+        },
+    ]
+};
+
 const faa3iya: PluralPatterns = {
     singular: {
         elements: [
@@ -435,7 +947,7 @@ const faa3iya: PluralPatterns = {
         ending: { consonant: Letter.TaMarbuta, finalVowel: FinalVowel.None }
     },
     plurals: [
-        plural_fawaadin,
+        plural_fawaa3in,
     ]
 };
 
@@ -456,6 +968,53 @@ const fi3aa2: PluralPatterns = {
                 { consonant: Letter.Ya, followingVowel: Vowel.ShortA },
             ],
             ending: { consonant: Letter.TaMarbuta, finalVowel: FinalVowel.None }
+        }
+    ]
+};
+
+const fu3ayyaa: PluralPatterns = {
+    singular: {
+        elements: [
+            { consonant: PatternSymbol.R1, followingVowel: Vowel.ShortU },
+            { consonant: PatternSymbol.R2, followingVowel: Vowel.DiphtongAj },
+            { consonant: Letter.Ya, followingVowel: Vowel.LongA }
+        ],
+    },
+    plurals: [
+        {
+            elements: [
+                { consonant: PatternSymbol.R1, followingVowel: Vowel.ShortU },
+                { consonant: PatternSymbol.R2, followingVowel: Vowel.DiphtongAj },
+                { consonant: Letter.Ya, followingVowel: Vowel.LongA },
+            ],
+            ending: { consonant: Letter.Ta, finalVowel: FinalVowel.None }
+        }
+    ]
+};
+
+const fu3wa: PluralPatterns = {
+    singular: {
+        elements: [
+            { consonant: PatternSymbol.R1, followingVowel: Vowel.ShortU },
+            { consonant: PatternSymbol.R2, followingVowel: Vowel.Sukun },
+            { consonant: Letter.Waw, followingVowel: Vowel.ShortA },
+        ],
+        ending: { consonant: Letter.TaMarbuta, finalVowel: FinalVowel.None }
+    },
+    plurals: [
+        {
+            elements: [
+                { consonant: PatternSymbol.R1, followingVowel: Vowel.ShortU },
+                { consonant: PatternSymbol.R2, followingVowel: Vowel.ShortU },
+                { consonant: Letter.Waw, followingVowel: Vowel.LongA },
+            ],
+            ending: { consonant: Letter.Ta, finalVowel: FinalVowel.None }
+        },
+        {
+            elements: [
+                { consonant: PatternSymbol.R1, followingVowel: Vowel.ShortU },
+            ],
+            ending: { consonant: PatternSymbol.R2, finalVowel: FinalVowel.AlefMaksuraWithFathatan }
         }
     ]
 };
@@ -493,20 +1052,36 @@ const maf3al: PluralPatterns = {
     ]
 };
 
+const maf3ala: PluralPatterns = {
+    singular: {
+        elements: [
+            { consonant: Letter.Mim, followingVowel: Vowel.ShortA },
+            { consonant: PatternSymbol.R1, followingVowel: Vowel.Sukun },
+            { consonant: PatternSymbol.R2, followingVowel: Vowel.ShortA },
+            { consonant: PatternSymbol.R3, followingVowel: Vowel.ShortA },
+        ],
+        ending: { consonant: Letter.TaMarbuta, finalVowel: FinalVowel.None }
+    },
+    plurals: [
+        plural_mafaa3il
+    ]
+};
+
 const allPatterns = [
     //hamza on r1
     _2a3al, _2a3l, _2u3la, _2u3ul, _2a3, ma23ala,
     //hamza on r1 and r2doubled
-    _2i3a3,
-    _2u33,
+    _2i3a3, _2u33,
     //hamza on r1 and final weak
     _2i3aa2,
     //final weak
-    if3, faa3iya, fi3aa2, maf3an,
+    fawaa2, fa3iyya, fa3yy, faa3iya, fi3aa2, fu3ayyaa, fu3wa, if3, maf3an,
     //middle weak
-    faal, fayl,
+    faa2il, faa2ila, faal, fawl, fawla, fayl, faylaan, fayyaal, fiil, fuul,
+    //r2doubled
+    fa33, fa33a, fa3ii3, faa33, faa33a,
     //regular
-    fa3al, fa3l, fa3la, fa3iil, fu3l, maf3al,
+    taf3ila, fa3al, fa3l, fa3la, fa3iil, fa3iila, fa3ul, faa3il, fi3aal, fi3aala, fi3l, fu3l, fu3la, maf3al, maf3ala,
 ];
 
 function MatchRootCondition(rootType: RootType, result: PatternMatchResult)
