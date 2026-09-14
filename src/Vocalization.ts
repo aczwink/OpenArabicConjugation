@@ -138,7 +138,7 @@ export function ConvertFullyVocalized(vocalized: DisplayVocalized[])
                 });
                 continue;
             }
-            else if((v.letter === Letter.Waw) && (prev?.tashkil === Tashkil.Dhamma))
+            else if((v.letter === Letter.Waw) && (prev?.tashkil === Tashkil.Dhamma) && (v.shadda === false))
             {
                 result.push({
                     letter: Letter.Waw,

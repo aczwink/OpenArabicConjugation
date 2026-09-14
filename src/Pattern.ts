@@ -24,6 +24,7 @@ export enum PatternSymbol
     R1 = -1,
     R2 = -2,
     R3 = -3,
+    R4 = -4,
 }
 
 interface PatternElement
@@ -46,6 +47,7 @@ export interface PatternMatchResult
     r1?: Letter;
     r2?: Letter;
     r3?: Letter;
+    r4?: Letter;
 }
 
 export function ApplyPattern(pattern: WordPattern, matched: PatternMatchResult): ConjugatedWord
@@ -66,6 +68,10 @@ export function ApplyPattern(pattern: WordPattern, matched: PatternMatchResult):
                 if(matched.r3 === undefined)
                     throw new Error("R3 is not defined");
                 return matched.r3;
+            case PatternSymbol.R4:
+                if(matched.r4 === undefined)
+                    throw new Error("R4 is not defined");
+                return matched.r4;
         }
         return consonant;
     }
@@ -92,6 +98,7 @@ function MapToRootLetter(letter: Letter)
     switch(letter)
     {
         case Letter.AlefHamza:
+        case Letter.WawHamza:
         case Letter.YaHamza:
             return Letter.Hamza;
     }
@@ -108,7 +115,7 @@ export function MatchPatternAgainstWord(pattern: WordPattern, word: ConjugatedWo
     if(pattern.elements.length !== word.elements.length)
         return null;
 
-    let r1: Letter | undefined, r2: Letter | undefined, r3: Letter | undefined;
+    let r1: Letter | undefined, r2: Letter | undefined, r3: Letter | undefined, r4: Letter | undefined;
     function MatchSymbol(symbol: PatternSymbol, value: Letter)
     {
         const rootLetter = MapToRootLetter(value);
@@ -120,18 +127,28 @@ export function MatchPatternAgainstWord(pattern: WordPattern, word: ConjugatedWo
                     r1 = rootLetter;
                     return true;
                 }
+                break;
             case PatternSymbol.R2:
                 if((r2 === undefined) || (r2 === value))
                 {
-                    r2 = value;
+                    r2 = rootLetter;
                     return true;
                 }
+                break;
             case PatternSymbol.R3:
                 if((r3 === undefined) || (r3 === value))
                 {
                     r3 = rootLetter;
                     return true;
                 }
+                break;
+            case PatternSymbol.R4:
+                if((r4 === undefined) || (r4 === value))
+                {
+                    r4 = rootLetter;
+                    return true;
+                }
+                break;
         }
 
         return false;
@@ -147,6 +164,7 @@ export function MatchPatternAgainstWord(pattern: WordPattern, word: ConjugatedWo
             case PatternSymbol.R1:
             case PatternSymbol.R2:
             case PatternSymbol.R3:
+            case PatternSymbol.R4:
                 if(!MatchSymbol(a.consonant, b.consonant))
                     return null;
                 break;
@@ -166,6 +184,7 @@ export function MatchPatternAgainstWord(pattern: WordPattern, word: ConjugatedWo
         {
             case PatternSymbol.R2:
             case PatternSymbol.R3:
+            case PatternSymbol.R4:
                 if(!MatchSymbol(pattern.ending.consonant, b.consonant))
                     return null;
                 break;
@@ -181,7 +200,8 @@ export function MatchPatternAgainstWord(pattern: WordPattern, word: ConjugatedWo
     return {
         r1,
         r2,
-        r3
+        r3,
+        r4
     };
 }
 
