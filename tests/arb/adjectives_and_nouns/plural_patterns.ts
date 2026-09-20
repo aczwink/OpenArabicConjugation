@@ -158,6 +158,52 @@ It("Plural patterns", () => {
         { singular: "عِفْرِيت", plural: "عَفَارِيت" },
         { singular: "عَالِم", plural: "عُلَمَاء" },
         { singular: "عَالَم", plural: "عَوَالِم" },
+        { singular: "عَمُود", plural: "أَعْمِدَة" },
+        { singular: "عُنْصُر", plural: "عَنَاصِر" },
+        { singular: "عُود", plural: "عِيدَان" },
+        //ghain
+        { singular: "غَبِيّ", plural: "أَغْبِيَاء" },
+        { singular: "غُرَاب", plural: "غِرْبَان" },
+        { singular: "مَغْرِبِيّ", plural: "مَغَارِبَة" },
+        { singular: "غَزَال", plural: "غِزْلَان" },
+        { singular: "غَمْرَة", plural: "غِمَار" },
+        //fa
+        { singular: "فَأْر", plural: "فِئْرَان" },
+        { singular: "فَتَاة", plural: "فَتَيَات" },
+        { singular: "فِيل", plural: "فِيَلَة" },
+        //qaf
+        { singular: "مَقْبُرَة", plural: "مَقَابِر" },
+        { singular: "قُرْبَان", plural: "قَرَابِين" },
+        { singular: "قَرْيَة", plural: "قُرًى" },
+        { singular: "قَنْطَرَة", plural: "قَنَاطِر" },
+        //kaf
+        { singular: "كَبِد", plural: "أَكْبَاد" },
+        { singular: "كِتَاب", plural: "كُتُب" },
+        { singular: "مَكَان", plural: "أَمَاكِن" },
+        //lam
+        { singular: "مِلْعَقَة", plural: "مَلَاعِق" },
+        //mim
+        { singular: "تِمْثَال", plural: "تَمَاثِيل" },
+        { singular: "اِمْرَأَة", plural: "نِسَاء" },
+        { singular: "اِمْرَأَة", plural: "نِسْوَان" },
+        { singular: "مَزِيَّة", plural: "مَزَايَا" },
+        { singular: "مُنْيَة", plural: "مُنًى" },
+        { singular: "مِنْيَة", plural: "مُنًى" },
+        { singular: "أُمْنِيَة", plural: "أَمَانٍ" },
+        { singular: "أُمْنِيَة", plural: "أَمَانِيّ" },
+        { singular: "مَوَّال", plural: "مَوَاوِيل" },
+        //nun
+        { singular: "نَجْم", plural: "أَنْجُم" },
+        { singular: "نَحْو", plural: "أَنْحَاء" },
+        { singular: "نَاعُورَة", plural: "نَوَاعِير" },
+        { singular: "نُقْطَة", plural: "نِقَاط" },
+        { singular: "نَمِر", plural: "نُمُور" },
+        { singular: "نَار", plural: "نِيرَان" },
+        //ha
+        { singular: "هَوًى", plural: "هَوَايَا" },
+        //waw
+        { singular: "وُجْهَة", plural: "وِجْهَات" },
+        { singular: "أَوْسَط", plural: "أَوَاسِط" },
     ];
 
     for (const pattern of patterns)

@@ -114,7 +114,7 @@ export function ConvertFullyVocalized(vocalized: DisplayVocalized[])
         const prev = vocalized[i-1] as DisplayVocalized | undefined;
         const v = vocalized[i];
 
-        if(v.tashkil === undefined)
+        if((v.tashkil === undefined) && !v.shadda)
         {
             if((v.letter === Letter.Alef) && (prev?.tashkil === Tashkil.Fatha))
             {
@@ -138,7 +138,7 @@ export function ConvertFullyVocalized(vocalized: DisplayVocalized[])
                 });
                 continue;
             }
-            else if((v.letter === Letter.Waw) && (prev?.tashkil === Tashkil.Dhamma) && (v.shadda === false))
+            else if((v.letter === Letter.Waw) && (prev?.tashkil === Tashkil.Dhamma))
             {
                 result.push({
                     letter: Letter.Waw,
@@ -149,21 +149,6 @@ export function ConvertFullyVocalized(vocalized: DisplayVocalized[])
             }
             else if((v.letter === Letter.Ya) && (prev?.tashkil === Tashkil.Kasra))
             {
-                if(v.shadda && (i === (vocalized.length - 1)))
-                {
-                    result.push({
-                        letter: Letter.Ya,
-                        tashkil: Tashkil.Sukun,
-                        emphasis: v.emphasis
-                    });
-                    result.push({
-                        letter: Letter.Ya,
-                        tashkil: Tashkil.EndOfWordMarker,
-                        emphasis: v.emphasis
-                    });
-                    continue;
-                }
-
                 result.push({
                     letter: Letter.Ya,
                     tashkil: Tashkil.LongVowelMarker,
@@ -172,16 +157,7 @@ export function ConvertFullyVocalized(vocalized: DisplayVocalized[])
                 continue;
             }
             else if((i+1) === vocalized.length)
-            {
-                if(v.shadda)
-                {
-                    result.push({
-                        letter: v.letter,
-                        tashkil: Tashkil.Sukun,
-                        emphasis: v.emphasis
-                    });
-                }
-                
+            {   
                 result.push({
                     letter: v.letter,
                     tashkil: Tashkil.EndOfWordMarker,
@@ -190,6 +166,26 @@ export function ConvertFullyVocalized(vocalized: DisplayVocalized[])
                 break;
             }
             
+            throw new Error("Must be fully vocalized! Got: " + VocalizedWordTostring(vocalized));
+        }
+        else if(v.tashkil === undefined)
+        {
+            if((i+1) === vocalized.length)
+            {
+                result.push({
+                    letter: v.letter,
+                    tashkil: Tashkil.Sukun,
+                    emphasis: v.emphasis
+                });
+
+                result.push({
+                    letter: v.letter,
+                    tashkil: Tashkil.EndOfWordMarker,
+                    emphasis: v.emphasis
+                });
+                break;
+            }
+
             throw new Error("Must be fully vocalized! Got: " + VocalizedWordTostring(vocalized));
         }
         

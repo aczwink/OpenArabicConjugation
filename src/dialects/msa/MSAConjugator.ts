@@ -269,7 +269,10 @@ export class MSAConjugator implements DialectConjugator<ModernStandardArabicStem
             case TargetAdjectiveNounDerivation.DerivePluralSameGender:
             {
                 if(word.gender === Gender.Female)
-                    return word.WithLastTrimmed().WithReplacedSilentEnding(Vowel.LongA, Letter.Ta);
+                {
+                    const withoutTaMarbuta = (word.word.ending?.consonant === Letter.TaMarbuta) ? word.WithLastTrimmed() : word;
+                    return withoutTaMarbuta.WithReplacedSilentEnding(Vowel.LongA, Letter.Ta);
+                }
 
                 return word.WithReplacedSilentEnding(Vowel.LongU, Letter.Nun);
             }
