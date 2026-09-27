@@ -71,6 +71,7 @@ It("Plural patterns", () => {
         { singular: "جِهَاز", plural: "أَجْهِزَة" },
         { singular: "جَائِزَة", plural: "جَوَائِز" },
         { singular: "جِيل", plural: "أَجْيَال" },
+        { singular: "جُرَذ", plural: "جُرْذَان" },
         //7a
         { singular: "حَبِيب", plural: "أَحْبَاب" },
         { singular: "حَاجّ", plural: "حُجَّاج" },
@@ -204,6 +205,16 @@ It("Plural patterns", () => {
         //waw
         { singular: "وُجْهَة", plural: "وِجْهَات" },
         { singular: "أَوْسَط", plural: "أَوَاسِط" },
+        { singular: "مِيعَاد", plural: "مَوَاعِيد" },
+        { singular: "مَوْقِع", plural: "مَوَاقِع" },
+        //ya
+        { singular: "يَوْم", plural: "أَيَّام" },
+        //foreign
+        { singular: "كُولِيس", plural: "كَوَالِيس" },
+        { singular: "أُسْتَاذ", plural: "أَسَاتِذَة" },
+        { singular: "جَوّ", plural: "أَجْوَاء" },
+        { singular: "مِلْيُون", plural: "مَلَايِين" },
+        { singular: "شَفَة", plural: "شِفَاه" },
     ];
 
     for (const pattern of patterns)
