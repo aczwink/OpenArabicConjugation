@@ -18,7 +18,7 @@
 
 import { ConjugationParams, Letter, Tashkil, Tense, VerbType, Voice } from "../../../Definitions";
 import { Verb } from "../../../Verb";
-import { RootType } from "../../../VerbRoot";
+import { RootType, VerbRoot } from "../../../VerbRoot";
 import { AugmentedRootSymbolInput, SymbolName } from "../AugmentedRoot";
 
 export function AugmentRoot(verb: Verb<string>, params: ConjugationParams): AugmentedRootSymbolInput[] | undefined
@@ -110,6 +110,14 @@ export function AugmentRoot(verb: Verb<string>, params: ConjugationParams): Augm
         break;
         case 5:
         {
+            let root = verb.root;
+
+            switch(verb.type)
+            {
+                case VerbType.Irregular:
+                    root = new VerbRoot("سول");
+                    break;
+            }
             switch(root.type)
             {
                 case RootType.HamzaOnR1:

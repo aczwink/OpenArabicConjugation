@@ -15,12 +15,23 @@
  * You should have received a copy of the GNU Affero General Public License
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  * */
-import { Letter, Tashkil } from "../../../Definitions";
+import { Letter, Tashkil, VerbType } from "../../../Definitions";
+import { Verb } from "../../../Verb";
 import { RootType, VerbRoot } from "../../../VerbRoot";
 import { ConjugationVocalized } from "../../../Vocalization";
+import { ModernStandardArabicStem1ParametersType } from "../conjugation/r2tashkil";
 
-export function GenerateAllPossibleVerbalNounsStem5(root: VerbRoot): ConjugationVocalized[]
+export function GenerateAllPossibleVerbalNounsStem5(verb: Verb<ModernStandardArabicStem1ParametersType>): ConjugationVocalized[]
 {
+    let root = verb.root;
+
+    switch(verb.type)
+    {
+        case VerbType.Irregular:
+            root = new VerbRoot("سول");
+            break;
+    }
+
     switch(root.type)
     {
         case RootType.InitialWeak:

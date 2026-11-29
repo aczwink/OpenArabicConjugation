@@ -92,7 +92,7 @@ export class MSAConjugator implements DialectConjugator<ModernStandardArabicStem
             case 4:
                 return GenerateParticipleStem4(verb, this._LegacyToo_ConjugateBasicForm(verb), voice);
             case 5:
-                return GenerateParticipleStem5(verb, this._Legacy_ConjugateBasicForm(root, stem), voice);
+                return GenerateParticipleStem5(verb, this._LegacyToo_ConjugateBasicForm(verb), voice);
             case 6:
                 return GenerateParticipleStem6(root, this._LegacyToo_ConjugateBasicForm(verb), voice);
             case 7:
@@ -312,7 +312,7 @@ export class MSAConjugator implements DialectConjugator<ModernStandardArabicStem
             case 4:
                 return [GenerateAllPossibleVerbalNounsStem4(root)];
             case 5:
-                return [GenerateAllPossibleVerbalNounsStem5(root)];
+                return [GenerateAllPossibleVerbalNounsStem5(verb)];
             case 6:
                 return [GenerateAllPossibleVerbalNounsStem6(root)];
             case 7:
@@ -338,16 +338,6 @@ export class MSAConjugator implements DialectConjugator<ModernStandardArabicStem
             tense: Tense.Perfect,
             voice: Voice.Active,
         })!.augmentedRoot;
-    }
-
-    private _Legacy_ConjugateBasicForm(root: VerbRoot, stem: AdvancedStemNumber)
-    {
-        return this._LegacyToo_ConjugateBasicForm({
-            dialect: DialectType.ModernStandardArabic,
-            root,
-            stem,
-            type: root.DeriveDeducedVerbType()
-        });
     }
 
     private MissingTestsCheck(verb: Verb<ModernStandardArabicStem1ParametersType>)
@@ -482,8 +472,20 @@ export class MSAConjugator implements DialectConjugator<ModernStandardArabicStem
         const maybeAugmentedRoot = AugmentRoot(verb, params);
         if(maybeAugmentedRoot === undefined)
             throw new Error("IMPLEMENT ME: can't form augmented root: " + verb.root.ToString() + " stem: " + verb.stem);
+
+        let root = verb.root;
+
+        if(verb.stem == 5)
+        {
+            switch(verb.type)
+            {
+                case VerbType.Irregular:
+                    root = new VerbRoot("سول");
+                    break;
+            }
+        }
         
-        const augmentedRoot = new AugmentedRoot(maybeAugmentedRoot, verb.root);
+        const augmentedRoot = new AugmentedRoot(maybeAugmentedRoot, root);
 
         ApplyRootTashkil(augmentedRoot, verb, params);
 

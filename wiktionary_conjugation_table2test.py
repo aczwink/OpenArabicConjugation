@@ -53,9 +53,9 @@ def traverse_imperative_table(male, female):
     order = [
         ("male", 3, "singular"), ("female", 1, "singular"),
         
-        ("male", 5, "dual"),
+        ("male", 6, "dual"),
         
-        ("male", 8, "plural"), ("female", 2, "plural"),
+        ("male", 9, "plural"), ("female", 2, "plural"),
     ];
     
     lastNumerus = "singular";    
@@ -77,12 +77,12 @@ def traverse_table(voice, tense, male, female):
         ("male", 3, "second", "singular"), ("female", 1, "second", "singular"),
         ("male", 2, "first", "singular"),
         
-        ("male", 6, "third", "dual"), ("female", 3, "third", "dual"),
-        ("male", 5, "second", "dual"),
+        ("male", 7, "third", "dual"), ("female", 3, "third", "dual"),
+        ("male", 6, "second", "dual"),
         
-        ("male", 9, "third", "plural"), ("female", 5, "third", "plural"),
-        ("male", 8, "second", "plural"), ("female", 4, "second", "plural"),
-        ("male", 7, "first", "plural")
+        ("male", 10, "third", "plural"), ("female", 5, "third", "plural"),
+        ("male", 9, "second", "plural"), ("female", 4, "second", "plural"),
+        ("male", 8, "first", "plural")
     ];
     
     lastPerson = "third";

@@ -321,6 +321,7 @@ export class MSADialectMetadata implements DialectMetadata<ModernStandardArabicS
                     case 1:
                     case 2:
                     case 4:
+                    case 5:
                     case 8:
                         return true;
                 }
